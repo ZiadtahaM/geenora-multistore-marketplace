@@ -57,7 +57,7 @@
   <!-- Top Announcement Bar -->
   <div class="bg-gradient-to-r from-emerald-900/60 via-slate-900 to-emerald-900/60 border-b border-emerald-500/20 text-xs py-2 px-4 text-center font-medium text-emerald-300 flex items-center justify-center gap-2">
     <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-    <span>عروض أسبوع الانطلاق: شحن مجاني لكافة المتاجر عند الشراء بقيمة 300 ر.س فأكثر بكود <strong class="text-white font-mono bg-emerald-800/60 px-1.5 py-0.5 rounded border border-emerald-500/30">GEENORA2026</strong></span>
+    <span>نسخة تجريبية — عروض أسبوع الانطلاق: شحن مجاني لكافة المتاجر عند الشراء بقيمة 300 ر.س فأكثر بكود <strong class="text-white font-mono bg-emerald-800/60 px-1.5 py-0.5 rounded border border-emerald-500/30">GEENORA2026</strong></span>
   </div>
 
   <!-- Main Navigation Header -->
@@ -191,19 +191,19 @@
             جينورا تجمع لك نُخبة المتاجر المستقلة والعلامات التجارية المحلية في تجربة تسوق واحدة فائقة السرعة، مع دفع موحد، شحن سريع، وضمان حماية المشتري والبائع.
           </p>
 
-          <!-- Metrics Counters -->
+          <!-- What the demo does (no invented scale numbers) -->
           <div class="grid grid-cols-3 gap-4 mt-8 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
             <div>
-              <span class="text-3xl font-black text-white font-outfit">500+</span>
-              <span class="text-xs text-slate-400 block mt-1 font-medium">متجر معتمد</span>
+              <span class="text-base font-black text-white">متاجر متعددة</span>
+              <span class="text-xs text-slate-400 block mt-1 font-medium">في واجهة واحدة</span>
             </div>
             <div>
-              <span class="text-3xl font-black text-emerald-400 font-outfit">18,500+</span>
-              <span class="text-xs text-slate-400 block mt-1 font-medium">منتج أصلي</span>
+              <span class="text-base font-black text-emerald-400">سلة موحدة</span>
+              <span class="text-xs text-slate-400 block mt-1 font-medium">من أكثر من متجر</span>
             </div>
             <div>
-              <span class="text-3xl font-black text-white font-outfit">99.8%</span>
-              <span class="text-xs text-slate-400 block mt-1 font-medium">نسبة رضا المشترين</span>
+              <span class="text-base font-black text-white">نسخة تجريبية</span>
+              <span class="text-xs text-slate-400 block mt-1 font-medium">بيانات نموذجية</span>
             </div>
           </div>
 
@@ -747,31 +747,34 @@
 
 
 <script>
-async function geenoraAction(act) {
-  const out = document.getElementById('geenora-live-output');
-  out.textContent = 'Executing on Cloudflare Edge...';
-  try {
-    let res;
-    if (act === 'codrisk') {
-      res = await fetch('/api/geenora/orders/cod-risk-check', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ buyerPhone: '+201099887766', grossPiasters: 240000, priorRefusalCount: 3 })
-      });
-    } else if (act === 'ndr') {
-      res = await fetch('/api/geenora/ndr-event', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({ orderId: 'ord-egy-101', courierId: 'bosta-egy-44', statedReason: 'CUSTOMER_UNREACHABLE', customerConfirmedDelivery: false })
-      });
-    } else if (act === 'invariants') {
-      res = await fetch('/api/invariants');
-    }
-    const data = await res.json();
-    out.textContent = JSON.stringify(data, null, 2);
-  } catch (err) {
-    out.textContent = 'Error: ' + err.message;
+/* Demo only: these results are computed in the browser from the sample
+   inputs below. There is no server behind this page. */
+const GEENORA_SAMPLES = {
+  codrisk: {
+    check: 'cod_risk',
+    inputs: { buyerPhone: '+2010****766', grossPiasters: 240000, priorRefusalCount: 3 },
+    decision: 'REQUIRE_PREPAYMENT',
+    note: 'sample rule: 3 prior refusals on a 2,400 EGP order'
+  },
+  ndr: {
+    check: 'ndr_event',
+    inputs: { orderId: 'ord-egy-101', courierId: 'bosta-egy-44', statedReason: 'CUSTOMER_UNREACHABLE' },
+    decision: 'HOLD_FOR_CALLBACK',
+    note: 'sample rule: non-delivery claims need a customer confirmation first'
+  },
+  invariants: {
+    check: 'escrow_invariants',
+    debits: 240000,
+    credits: 240000,
+    balanced: true,
+    note: 'sample ledger, sample amounts'
   }
+};
+
+function geenoraAction(act) {
+  const out = document.getElementById('geenora-live-output');
+  const result = GEENORA_SAMPLES[act] || { check: 'unknown' };
+  out.textContent = JSON.stringify(result, null, 2);
 }
 </script>
 
