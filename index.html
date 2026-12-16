@@ -264,7 +264,7 @@
             </div>
 
             <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-              <span>تقييم المتجر: <strong class="text-amber-400">★ 4.98</strong> (1,240 تقييم)</span>
+              <span>نوع العرض: <strong class="text-emerald-400">نموذج تجريبي</strong></span>
               <a href="#stores" class="text-emerald-400 font-bold hover:underline">زيارة المتجر ←</a>
             </div>
           </div>
@@ -334,7 +334,7 @@
             متخصصون في أجود أنواع الزعفران الطبيعي، الأعشاب البرية النادرة، وزيوت العناية العضوية المعصورة على البارد.
           </p>
           <div class="flex items-center gap-4 text-xs text-slate-400 mb-6 font-medium">
-            <span>⭐ <strong class="text-white">4.95</strong> (840)</span>
+            <span>🏷️ <strong class="text-white">نموذج عرض</strong></span>
             <span>📦 <strong class="text-white">120+</strong> منتج</span>
             <span>⚡ شحن خلال 24 ساعة</span>
           </div>
@@ -363,7 +363,7 @@
             أصالة البخور الخليجي والعود الكمبودي المعتق، وتوليفات العطور الملكية الخاصة بالمناسبات الفاخرة.
           </p>
           <div class="flex items-center gap-4 text-xs text-slate-400 mb-6 font-medium">
-            <span>⭐ <strong class="text-white">4.98</strong> (1,510)</span>
+            <span>🏷️ <strong class="text-white">نموذج عرض</strong></span>
             <span>📦 <strong class="text-white">65+</strong> منتج</span>
             <span>⚡ شحن دولي متاح</span>
           </div>
@@ -392,7 +392,7 @@
             صمغ عربي عضوي نقي، منسوجات قطنية يدوية، وتحف فنية مستوحاة من التراث النوبي والسوداني العريق.
           </p>
           <div class="flex items-center gap-4 text-xs text-slate-400 mb-6 font-medium">
-            <span>⭐ <strong class="text-white">4.91</strong> (620)</span>
+            <span>🏷️ <strong class="text-white">نموذج عرض</strong></span>
             <span>📦 <strong class="text-white">48+</strong> منتج</span>
             <span>⚡ شحن عضوي محمي</span>
           </div>
@@ -417,10 +417,9 @@
         </div>
         <div class="flex items-center gap-3">
           <select id="sortSelect" class="bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-slate-200 focus:outline-none focus:border-emerald-500">
-            <option value="popular">الأعلى مبيعاً</option>
+            <option value="popular">الافتراضي</option>
             <option value="price-low">السعر: من الأقل للأعلى</option>
             <option value="price-high">السعر: من الأعلى للأقل</option>
-            <option value="rating">التقييم: 5 نجوم</option>
           </select>
         </div>
       </div>
@@ -594,14 +593,14 @@
   <!-- Interactive JavaScript Logic -->
   <script>
     const products = [
-      { id: 1, name: 'زعفران سوبر نقيل أصلي (5 جم)', store: 'عطارة الأندلس', price: 145, oldPrice: 190, cat: 'organic', icon: '🌿', rating: 4.95, reviews: 312 },
-      { id: 2, name: 'عسل سدر جبلي دوعني فاخر (1 كجم)', store: 'عطارة الأندلس', price: 220, oldPrice: 280, cat: 'organic', icon: '🍯', rating: 4.98, reviews: 450 },
-      { id: 3, name: 'دهن عود كلمنتان مالينو معتق (تولة)', store: 'دار الهودج للعود', price: 390, oldPrice: 480, cat: 'perfumes', icon: '👑', rating: 4.99, reviews: 210 },
-      { id: 4, name: 'بخور مروكي دبل سوبر طبيعي (أوقية)', store: 'دار الهودج للعود', price: 260, oldPrice: 320, cat: 'perfumes', icon: '🪵', rating: 4.92, reviews: 180 },
-      { id: 5, name: 'صمغ عربي هشاب عضوي نقي (500 جم)', store: 'أكاسيا للتراث والحرف', price: 85, oldPrice: 110, cat: 'organic', icon: '🍂', rating: 4.88, reviews: 95 },
-      { id: 6, name: 'ثوب سوداني قطني يدوي مطرز', store: 'أكاسيا للتراث والحرف', price: 340, oldPrice: 420, cat: 'fashion', icon: '👗', rating: 4.93, reviews: 140 },
-      { id: 7, name: 'مبخرة نحاسية دمشقية منقوشة يدوياً', store: 'أكاسيا للتراث والحرف', price: 175, oldPrice: 220, cat: 'crafts', icon: '🏺', rating: 4.85, reviews: 88 },
-      { id: 8, name: 'موزع عطور ومبخرة ذكية بالبطارية', store: 'دار الهودج للعود', price: 130, oldPrice: 165, cat: 'tech', icon: '⚡', rating: 4.79, reviews: 340 }
+      { id: 1, name: 'زعفران سوبر نقيل أصلي (5 جم)', store: 'عطارة الأندلس', price: 145, oldPrice: 190, cat: 'organic', icon: '🌿', badge: 'نموذج عرض' },
+      { id: 2, name: 'عسل سدر جبلي دوعني فاخر (1 كجم)', store: 'عطارة الأندلس', price: 220, oldPrice: 280, cat: 'organic', icon: '🍯', badge: 'نموذج عرض' },
+      { id: 3, name: 'دهن عود كلمنتان مالينو معتق (تولة)', store: 'دار الهودج للعود', price: 390, oldPrice: 480, cat: 'perfumes', icon: '👑', badge: 'نموذج عرض' },
+      { id: 4, name: 'بخور مروكي دبل سوبر طبيعي (أوقية)', store: 'دار الهودج للعود', price: 260, oldPrice: 320, cat: 'perfumes', icon: '🪵', badge: 'نموذج عرض' },
+      { id: 5, name: 'صمغ عربي هشاب عضوي نقي (500 جم)', store: 'أكاسيا للتراث والحرف', price: 85, oldPrice: 110, cat: 'organic', icon: '🍂', badge: 'نموذج عرض' },
+      { id: 6, name: 'ثوب سوداني قطني يدوي مطرز', store: 'أكاسيا للتراث والحرف', price: 340, oldPrice: 420, cat: 'fashion', icon: '👗', badge: 'نموذج عرض' },
+      { id: 7, name: 'مبخرة نحاسية دمشقية منقوشة يدوياً', store: 'أكاسيا للتراث والحرف', price: 175, oldPrice: 220, cat: 'crafts', icon: '🏺', badge: 'نموذج عرض' },
+      { id: 8, name: 'موزع عطور ومبخرة ذكية بالبطارية', store: 'دار الهودج للعود', price: 130, oldPrice: 165, cat: 'tech', icon: '⚡', badge: 'نموذج عرض' }
     ];
 
     let cart = [
@@ -619,7 +618,7 @@
             </div>
             <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
               <span class="text-emerald-400 font-bold">${p.store}</span>
-              <span>⭐ ${p.rating} (${p.reviews})</span>
+              <span>${p.badge}</span>
             </div>
             <h4 class="font-bold text-white text-base mb-2 group-hover:text-emerald-400 transition">${p.name}</h4>
           </div>
